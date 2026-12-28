@@ -1,0 +1,49 @@
+"on":
+  github:
+    pull_request:
+      init:
+        commit-sha: ${{ event.git.sha }}
+    push:
+      if: ${{ event.git.branch == 'main' }}
+      init:
+        commit-sha: ${{ event.git.sha }}
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.0
+
+tasks:
+  - key: code
+    call: git/clone 2.1.0
+    with:
+      repository: https://github.com/airports247/site.git
+      ref: ${{ init.commit-sha }}
+
+  - key: python
+    run: |
+      sudo apt-get update -qq
+      sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 ca-certificates curl
+      sudo apt-get clean
+      python3 --version
+
+  - key: pages
+    use: [code, python]
+    run: |
+      python3 .rwx/check_pages.py
+      python3 -m unittest discover -s .rwx -v
+
+  - key: gitleaks
+    use: python
+    run: |
+      version=8.30.1
+      sha256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      curl -fsSL -o gitleaks.tar.gz \
+        "https://github.com/gitleaks/gitleaks/releases/download/v$version/gitleaks_${version}_linux_x64.tar.gz"
+      echo "$sha256  gitleaks.tar.gz" | sha256sum -c -
+      sudo tar -xzf gitleaks.tar.gz -C /usr/local/bin gitleaks
+      rm gitleaks.tar.gz
+      gitleaks version
+
+  - key: secrets
+    use: [code, gitleaks]
+    run: gitleaks dir --no-banner --redact=100 --verbose .

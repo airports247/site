@@ -20,6 +20,12 @@ Static HTML. No build step, no generator, no JavaScript, no dependencies.
 | `sitemap.xml` | The three pages. Add a line here when a page is added. |
 | `CNAME` | Custom domain for GitHub Pages. Do not delete — Pages rewrites it from repo settings. |
 
+## Checks
+
+Each pull request runs `.rwx/check_pages.py`: every tag is closed, every link
+within the site leads somewhere, the sitemap lists every page, and the links
+under "Constraints" below are there. Run it with `python3 .rwx/check_pages.py`.
+
 ## Before first publish
 
 Replace the contact email placeholder in all three pages:
