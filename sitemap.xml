@@ -1,7 +1,11 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://airports-247.com/</loc></url>
+{% unless site.exclude contains "chat.html" %}
   <url><loc>https://airports-247.com/chat.html</loc></url>
+{% endunless %}
   <url><loc>https://airports-247.com/privacy.html</loc></url>
   <url><loc>https://airports-247.com/terms.html</loc></url>
   <url><loc>https://airports-247.com/credits.html</loc></url>

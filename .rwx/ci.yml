@@ -32,6 +32,21 @@ tasks:
       python3 .rwx/check_pages.py
       python3 -m unittest discover -s .rwx -v
 
+  - key: jekyll
+    use: python
+    run: |
+      sudo apt-get update -qq
+      sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ruby-full build-essential
+      sudo apt-get clean
+      sudo gem install --no-document liquid -v 4.0.4
+      sudo gem install --no-document jekyll -v 3.10.0
+      jekyll --version
+
+  - key: launch
+    use: [code, jekyll]
+    run: |
+      python3 .rwx/check_launch.py
+
   - key: gitleaks
     use: python
     run: |
