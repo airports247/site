@@ -6,25 +6,54 @@ OAuth consent screen (Branding page) so the project's OAuth app can be moved
 from **Testing** to **In production**, which is what stops refresh tokens
 expiring after seven days.
 
-Static HTML. No build step, no generator, no JavaScript, no dependencies.
+Static HTML, with no JavaScript. GitHub Pages builds the site with Jekyll 3.10.0.
+Only `index.html` and `sitemap.xml` use it, for the launch switch below. Every
+other file is served as it is.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.html` | Homepage. Describes the project's functionality and links to both policies — Google requires both. |
+| `chat.html` | The commands viewers can type in the live chat. List only commands that work. Not served until launch. |
 | `privacy.html` | Privacy policy. Carries the YouTube API Services disclosures. |
 | `terms.html` | Terms of service. Links the YouTube ToS and states users are bound by it. |
 | `style.css` | The only stylesheet. |
 | `robots.txt` | Allows every crawler and points at the sitemap. Added 23 Sep 2026 after Search Console reported pages "Blocked by robots.txt" while the site had no robots.txt at all. |
-| `sitemap.xml` | The three pages. Add a line here when a page is added. |
+| `sitemap.xml` | Every page. Add a line here when a page is added. |
+| `_config.yml` | The launch switch, and nothing else. |
 | `CNAME` | Custom domain for GitHub Pages. Do not delete — Pages rewrites it from repo settings. |
+
+## The launch switch
+
+The line `exclude: [chat.html]` in `_config.yml` keeps these off the site until
+launch:
+
+- the page `chat.html`
+- the "Live chat" section on the homepage, with the link to that page
+- the line for that page in the sitemap
+
+Until then, the homepage says "Coming soon."
+
+At launch, delete that line and change nothing else. An empty `_config.yml` is
+fine. When GitHub Pages has built the site, check that:
+
+- <https://airports-247.com/chat.html> opens
+- the homepage links to it, and no longer says "Coming soon."
+- <https://airports-247.com/sitemap.xml> lists it
+
+The switch hides the page from the site only. This repo is public, so anybody
+can read the page here.
 
 ## Checks
 
 Each pull request runs `.rwx/check_pages.py`: every tag is closed, every link
 within the site leads somewhere, the sitemap lists every page, and the links
-under "Constraints" below are there. Run it with `python3 .rwx/check_pages.py`.
+under "Constraints" below are there. Run it with `python3 .rwx/check_pages.py`,
+and add a folder to check a built site.
+
+`.rwx/check_launch.py` builds the site with Jekyll twice, as it is and with the
+switch line removed. It fails when the switch hides or shows the wrong things.
 
 ## Before first publish
 

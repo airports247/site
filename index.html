@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +26,14 @@
   <p class="lede">Airports 24/7 is a live aircraft spotting channel, streaming aircraft in
   every phase of flight.</p>
 
+{% if site.exclude contains "chat.html" %}
   <p>Coming soon.</p>
+{% else %}
+  <h2>Live chat</h2>
+
+  <p>Did you see something unusual on the stream? You can tell us in the YouTube live chat.
+  See the <a href="/chat.html">chat commands</a>.</p>
+{% endif %}
 
   <h2>Use of YouTube</h2>
 
