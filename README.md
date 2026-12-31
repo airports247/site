@@ -19,6 +19,7 @@ other file is served as it is.
 | `privacy.html` | Privacy policy. Carries the YouTube API Services disclosures. |
 | `terms.html` | Terms of service. Links the YouTube ToS and states users are bound by it. |
 | `style.css` | The only stylesheet. |
+| `email-header.png` | The header picture of the emails from flights.airports-247.com. Emails already sent load it from here, so keep the name. |
 | `robots.txt` | Allows every crawler and points at the sitemap. Added 23 Sep 2026 after Search Console reported pages "Blocked by robots.txt" while the site had no robots.txt at all. |
 | `sitemap.xml` | Every page. Add a line here when a page is added. |
 | `_config.yml` | The launch switch, and nothing else. |
